@@ -167,8 +167,13 @@ mafia-slot-machine window [SIZE]    start it in a window, 900x540 if you don't s
 mafia-slot-machine install [FILE]   set everything up from Mafia Slot Machine.apk
 mafia-slot-machine menu             add the game to the app menu (not needed on NixOS)
 mafia-slot-machine prepare          get the next start ready, for the quick start
+mafia-slot-machine put-saves        bring back the progress from the folder saves, see below
 mafia-slot-machine status           show what is installed where
 ```
+
+After each game, a copy of your progress goes into the folder `saves` in there, a few small files.
+To bring back an old one, replace that folder with it and run `mafia-slot-machine put-saves`. (On
+NixOS, [Game Saves](https://github.com/KaleniG/ludusavi-gnome) can do that for you.)
 
 Your progress is in the file `android.img` in `~/.local/share/mafia-slot-machine`; to keep it
 somewhere else, set `MAFIASLOTMACHINE_DIR` to that folder, or `gameFolder` on [NixOS](#nixos). To
